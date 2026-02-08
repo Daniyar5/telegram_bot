@@ -8,9 +8,7 @@ class TelegramBot:
     def __init__(self):
         self.bot = Bot(token=BOT_TOKEN)
         self.dp = Dispatcher(storage=MemoryStorage())
-        # Передаем экземпляр бота в обработчики
         self.handlers = BotHandlers(self.bot)
-
     
     def register_handlers(self):
         self.dp.include_router(self.handlers.router)
